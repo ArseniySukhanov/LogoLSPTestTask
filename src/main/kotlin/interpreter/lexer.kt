@@ -10,7 +10,7 @@ enum class TokenType {
     LeftBracket, RightBracket, LeftParen, RightParen, Plus, Minus, Star, Div, Mod, Equal, Less, More,
 
     // Literals
-    LogoList, LogoNum, LogoWord, Variable, LogoFun,
+    /*LogoList,*/ LogoNum, LogoWord, Variable, LogoFun,
 
     // Keywords
     Forward, Back, Left, Right, Home, Setx, Sety, Setxy, Setheading, Arc, Ellipse,
@@ -168,6 +168,7 @@ class Lexer(var document: String) {
         if (insideBrackets > 0) {
             when (val c: Char = advance()) {
                 ';' -> {
+                    @Suppress("ControlFlowWithEmptyBody")
                     while (!isAtEnd() && advance() != '\n') {
                     }
                     line++
@@ -203,6 +204,7 @@ class Lexer(var document: String) {
         } else {
             when (val c: Char = advance()) {
                 ';' -> {
+                    @Suppress("ControlFlowWithEmptyBody")
                     while (!isAtEnd() && advance() != '\n') {
                     }
                     line++
