@@ -42,10 +42,10 @@ class Lexer(var document: String) {
         tokens.clear()
         insideBrackets = 0
         while (!isAtEnd()) {
-            start = current;
-            startLine = line;
-            startCharacter = character;
-            scanToken();
+            start = current
+            startLine = line
+            startCharacter = character
+            scanToken()
         }
         if (insideBrackets > 0) {
             error("Unexpected [, could not find closing ]", insideBracketsPos as Position)
