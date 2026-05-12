@@ -1,0 +1,7 @@
+cs  ; clears screen to end [ ]
+make 'x [ 3 5 fwkwf12 [ 34 25 ] 23 to print]
+print :x
+make "y[print 5]
+repeat 2 :y
+to go :x fd :x eNd
+go 50
