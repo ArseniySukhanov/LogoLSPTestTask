@@ -376,7 +376,7 @@ class Lexer(var document: String) {
                 literal = literal,
                 position = Range(
                     Position(line = startLine, character = startCharacter),
-                    Position(line = line, character = character)
+                    Position(line = line, character = character-1u)
                 )
             )
         )
