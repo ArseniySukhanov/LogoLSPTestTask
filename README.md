@@ -33,3 +33,22 @@ in case of the syntax highlighting creates pretty boring picture, because in thi
 words or all would highlight like lambdas. Or one would have to parse the whole program to identify which of the lists 
 are going to be executed and which are not, which as going to be discussed in part about parsing is not entirely 
 possible.
+
+About parsing, lets start with the fact that LOGO by default defines all variables defined by user in a global scope. In
+other words `Make 'x 3` inside some function would create global variable `x` with a value `3`, moreover it can be 
+hidden inside some List in variable `y` which is executed somewhere else, so there is no consistent way to find a place
+where variable was initialized.
+
+But with functions it is even worse. There is an example of fully functioning LOGO code:
+```
+cs
+make 'x [ to begin :val bk :val end ]
+make 'y [ to begin :val fd :val end ]
+make 'flag readword
+ifelse :flag > 10 [print :x run :x] [print :y run :y] 
+begin 50
+```
+
+Here one defines two Lists which define the different functions by the same name and depending on user input run one or 
+another. In other words, function definition is decided in runtime, and can't be determined by LSP in advance. This 
+means that one can not make a consistent go-to-definition for an LSP server, at least from my perspective.
